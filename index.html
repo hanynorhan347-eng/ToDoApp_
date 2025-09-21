@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>To-Do List App - نورهان هاني أبو ساطي</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>✅ To-Do List - نورهان هاني أبو ساطي</h1>
+        <form action="/add" method="POST">
+            <input type="text" name="title" placeholder="أضف مهمة جديدة" required>
+            <button type="submit">إضافة</button>
+        </form>
+
+        <ul class="task-list">
+            {% for task in tasks %}
+                <li class="{{ 'done' if task[2] else '' }}">
+                    {{ task[1] }}
+                    {% if not task[2] %}
+                        <a href="/done/{{ task[0] }}">✔️</a>
+                    {% endif %}
+                    <a href="/delete/{{ task[0] }}">❌</a>
+                </li>
+            {% else %}
+                <p>لا توجد مهام</p>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
